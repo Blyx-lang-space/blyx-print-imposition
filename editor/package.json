@@ -1,0 +1,28 @@
+{
+  "name": "blyx-print-imposition",
+  "displayName": "Print Imposition for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Complete paired front and back impressions before counting a duplex sheet as finished.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/print_imposition.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-print-imposition.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

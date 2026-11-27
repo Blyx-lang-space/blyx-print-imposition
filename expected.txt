@@ -1,0 +1,7 @@
+feed_sheet
+turn_sheet
+clear_back_jam
+print_back
+feed_sheet
+turn_sheet
+eject_job

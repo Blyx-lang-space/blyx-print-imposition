@@ -1,0 +1,27 @@
+{
+  "print_imposition_start": {
+    "prefix": "print_imposition_start",
+    "body": "print_imposition_start()",
+    "description": "Print Imposition \u00b7 Complete paired front and back impressions before counting a duplex sheet as finished."
+  },
+  "print_imposition_step": {
+    "prefix": "print_imposition_step",
+    "body": "print_imposition_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Print Imposition \u00b7 Complete paired front and back impressions before counting a duplex sheet as finished."
+  },
+  "print_imposition_command": {
+    "prefix": "print_imposition_command",
+    "body": "print_imposition_command(${1:snapshot})",
+    "description": "Print Imposition \u00b7 Complete paired front and back impressions before counting a duplex sheet as finished."
+  },
+  "print_imposition_replay": {
+    "prefix": "print_imposition_replay",
+    "body": "print_imposition_replay(${1:events}, ${2:values})",
+    "description": "Print Imposition \u00b7 Complete paired front and back impressions before counting a duplex sheet as finished."
+  },
+  "Import print_imposition": {
+    "prefix": "use_print_imposition",
+    "body": "use vendor::print_imposition::print_imposition;",
+    "description": "Import the installed Print Imposition module"
+  }
+}

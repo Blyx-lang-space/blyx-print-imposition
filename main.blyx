@@ -1,0 +1,43 @@
+use std::cli;
+use std::text;
+use vendor::print_imposition::print_imposition;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = print_imposition_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = print_imposition_step(live, args_at(arguments, i), text_number(input));
+            let command = print_imposition_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = print_imposition_start();
+    state = print_imposition_step(state, "sheets", 2.0);
+    println!(print_imposition_command(state));
+    state = print_imposition_step(state, "printed", 0.0);
+    println!(print_imposition_command(state));
+    state = print_imposition_step(state, "jam", 0.0);
+    println!(print_imposition_command(state));
+    state = print_imposition_step(state, "resume", 0.0);
+    println!(print_imposition_command(state));
+    state = print_imposition_step(state, "printed", 0.0);
+    println!(print_imposition_command(state));
+    state = print_imposition_step(state, "printed", 0.0);
+    println!(print_imposition_command(state));
+    state = print_imposition_step(state, "printed", 0.0);
+    println!(print_imposition_command(state));
+}
