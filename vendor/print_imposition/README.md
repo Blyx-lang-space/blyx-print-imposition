@@ -2,7 +2,7 @@
 
 Complete paired front and back impressions before counting a duplex sheet as finished.
 
-Document production and accessibility · framework · 0.1.2
+Document production and accessibility · framework · 0.1.3
 
 Framework bird: Strawberry finch male.
 
@@ -41,3 +41,20 @@ blyxc native-run print_imposition-demo/main.blyx
 Install with `nest add print_imposition@0.1.2` and import `vendor::print_imposition::print_imposition`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/print_imposition/verify_install.blyx
+```
+
+On success it prints `print_imposition: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 17 checks from your own Blyx test program, import `vendor::print_imposition::verification` and call `print_imposition_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `print_imposition_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->

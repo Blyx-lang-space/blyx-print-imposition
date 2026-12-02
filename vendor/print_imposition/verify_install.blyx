@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = print_imposition_verify_install();
+    if failed != 0 {
+        stderr_line("print_imposition: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(print_imposition_check_name(failed));
+        process_exit(1);
+    }
+    println!("print_imposition: installation checks passed");
+}
