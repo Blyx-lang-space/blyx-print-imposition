@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use print_imposition;
+
+fn main() {
+    let initial = print_imposition_cursor();
+    let first = print_imposition_replay_window(initial, 0, args_push(args_new(), "sheets"), [2.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_push(args_push(args_new(), "sheets"), "printed"), "jam"), "resume"), "printed"), "printed"), "printed");
+    let values = [2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    let finished = print_imposition_replay_window(first, 0, remaining, values);
+    let repeated = print_imposition_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(print_imposition_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
