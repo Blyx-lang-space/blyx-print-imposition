@@ -72,3 +72,7 @@ Run `blyxc native-run vendor/print_imposition/batch_example.blyx` from an extrac
 Import `vendor::print_imposition::window`. Start with `print_imposition_cursor()`, then pass the cursor, the first zero-based offset, the events and their values to `print_imposition_replay_window`. Store the returned cursor with your application checkpoint. Resending all or part of the same immutable stream skips every already accepted offset. Give each independent stream its own cursor.
 
 The result contains status, the next absolute offset and the three fields of the framework's state. Status 0 accepts the window, 1 points to the first rejected event, 2 reports a gap and 3 reports an invalid range or unequal input lengths. Offsets fit exactly through 9,007,199,254,740,991. An invalid checkpoint yields an empty vector. The example replays 7 events twice and ends at offset 7 both times.
+
+## Validate a restored state
+
+Reading commands from a saved state now validates the phase, stored value and action with the same checks as an event transition. Call `print_imposition_command(snapshot)` after restoring a checkpoint. It returns `invalid` for corrupt state fields.
